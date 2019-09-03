@@ -1,7 +1,7 @@
 1. Install Raspbian Buster Lite on your Rapberry Pi device: https://www.raspberrypi.org/downloads/raspbian/
 2. Configure remote access and connect your Raspberry Pi to a network.  If you need help getting SSH running, see: https://www.raspberrypi.org/documentation/remote-access/ssh/
 3. Install Rbenv and Ruby on Rails on the device: https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-debian-8
-* I got error on libgdbm3 package when installing dependencies, omitted it with no problems
+I got error on libgdbm3 package when installing dependencies, omitted it with no problems
 Run the following commands to ensure everything from this step is set up properly
 ```
 cd wifinder-api

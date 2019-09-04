@@ -82,11 +82,12 @@ export PATH=$PATH:/usr/local/bin
 
 case "$1" in
   start)
-   cd /wifinder/wifinder-api; rails server -e production
+   cd home/pi/wifinder/wifinder-api; rails server -e production
   ;;
   # starting other stuff
 *)
 ```
+You may need to modify the directory that wifinder in for this script to work.
 Once this file exists, 
 run `chmod 755 /etc/init.d/railsup` to ensure it is executable
 run `update-rc.d railsup defaults`.   This will add the symlink so it launches during boot.

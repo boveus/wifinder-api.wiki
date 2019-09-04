@@ -64,7 +64,8 @@ rails s -e production
 ***
 
 10. Configure Rails to run on boot:
-In `/etc/init.d/` add a new task called `railsup`.  Here is some boilerplate code:
+In `/etc/init.d/` add a new task called `railsup`.  H
+ere is some boilerplate code:
 ```bash
 #! /bin/sh
 

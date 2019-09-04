@@ -64,8 +64,12 @@ rails s -e production
 ***
 
 10. Configure Rails to run on boot:
-In `/etc/init.d/` add a new task called `railsup`.  H
-ere is some boilerplate code:
+In `/etc/init.d/` add a new task called `railsup`.  
+
+You may need to modify the following parts of the code for it to work:
+`export HOME=/home/pi` - this should be set to your user's home directory.
+`home/pi/wifinder/wifinder-api` - the absolute path of the cloned project
+`/home/pi/.rbenv/shims/bundle` - This should be the location bundle is installed in (if you're using rbenv, `which bundle` returns this`
 ```bash
 #! /bin/sh
 
@@ -79,15 +83,17 @@ ere is some boilerplate code:
 # Short-Description: Start Rails on port 3000
 ### END INIT INFO
 export PATH=$PATH:/usr/local/bin
+export HOME=/home/pi
 
 case "$1" in
   start)
-   cd home/pi/wifinder/wifinder-api; rails server -e production
+   cd home/pi/wifinder/wifinder-api; /home/pi/.rbenv/shims/bundle exec rails s -e production;
   ;;
-  # starting other stuff
 *)
+
+esac
+
 ```
-You may need to modify the directory that wifinder in for this script to work.
 Once this file exists, 
 run `chmod 755 /etc/init.d/railsup` to ensure it is executable
 run `update-rc.d railsup defaults`.   This will add the symlink so it launches during boot.

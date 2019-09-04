@@ -60,3 +60,30 @@ This will create the `config/master.key` file.  You should protect this from bei
 ```bash
 rails s -e production
 ```
+
+***
+
+10. Configure Rails to run on boot:
+In `/etc/init.d/` add a new task called `railsup`.  Here is some boilerplate code:
+```bash
+#! /bin/sh
+
+### BEGIN INIT INFO
+# Provides:          rails
+# Required-Start:    $local_fs $remote_fs
+# Required-Stop:
+# X-Start-Before:    rmnologin
+# Default-Start:     2 3 4 5
+# Default-Stop:
+# Short-Description: Start Rails on port 3000
+### END INIT INFO
+export PATH=$PATH:/usr/local/bin
+
+case "$1" in
+  start)
+   cd /wifinder/wifinder-api; rails server -e production
+  ;;
+  # starting other stuff
+*)
+```
+Once this file exists, run `update-rc.d railsup defaults`.  This should launch the Rails server when the Raspberry pi reboots.

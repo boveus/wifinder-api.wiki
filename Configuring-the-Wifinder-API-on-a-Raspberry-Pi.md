@@ -58,6 +58,7 @@ This will create the `config/master.key` file.  You should protect this from bei
 
 9. If everything is set up, you should be able to run the following command to launch your server:
 ```bash
+rails db:setup RAILS_ENV=production
 rails s -e production
 ```
 

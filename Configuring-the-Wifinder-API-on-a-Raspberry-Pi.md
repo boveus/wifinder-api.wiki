@@ -87,4 +87,7 @@ case "$1" in
   # starting other stuff
 *)
 ```
-Once this file exists, run `update-rc.d railsup defaults`.  This should launch the Rails server when the Raspberry pi reboots.
+Once this file exists, 
+run `chmod 755 /etc/init.d/railsup` to ensure it is executable
+run `update-rc.d railsup defaults`.   This will add the symlink so it launches during boot.
+This should launch the Rails server when the Raspberry pi reboots.
